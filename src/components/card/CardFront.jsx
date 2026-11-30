@@ -33,58 +33,61 @@ export default function CardFront({
     ? 'outline outline-1 outline-dashed outline-red-500/70 bg-red-500/5'
     : '';
 
+  const hindiFont = '"Noto Sans Devanagari", sans-serif';
+  const englishFont = '"Times New Roman", Georgia, serif';
+
   const rows = [
     {
       label: 'नाम',
-      labelFont: '"Noto Sans Devanagari", sans-serif',
+      labelFont: hindiFont,
       labelSize: '25px',
       value: employee?.nameHindi || '',
-      valueFont: '"Noto Sans Devanagari", sans-serif',
+      valueFont: hindiFont,
       valueSize: '25px',
       uppercase: false,
     },
     {
       label: 'Name',
-      labelFont: '"Times New Roman", Georgia, serif',
+      labelFont: englishFont,
       labelSize: '26px',
       value: employee?.name || '',
-      valueFont: '"Times New Roman", Georgia, serif',
+      valueFont: englishFont,
       valueSize: '25px',
       uppercase: true,
     },
     {
       label: 'Employee ID',
-      labelFont: '"Times New Roman", Georgia, serif',
+      labelFont: englishFont,
       labelSize: '26px',
       value: employee?.id || '',
-      valueFont: '"Times New Roman", Georgia, serif',
+      valueFont: englishFont,
       valueSize: '25px',
       uppercase: true,
     },
     {
       label: 'पद',
-      labelFont: '"Noto Sans Devanagari", sans-serif',
+      labelFont: hindiFont,
       labelSize: '25px',
       value: employee?.padHindi || '',
-      valueFont: '"Noto Sans Devanagari", sans-serif',
+      valueFont: hindiFont,
       valueSize: '25px',
       uppercase: false,
     },
     {
       label: 'Designation',
-      labelFont: '"Times New Roman", Georgia, serif',
+      labelFont: englishFont,
       labelSize: '26px',
       value: employee?.designation || '',
-      valueFont: '"Times New Roman", Georgia, serif',
+      valueFont: englishFont,
       valueSize: '24px',
       uppercase: true,
     },
     {
       label: 'Blood Group',
-      labelFont: '"Times New Roman", Georgia, serif',
+      labelFont: englishFont,
       labelSize: '26px',
       value: employee?.bloodGroup || '',
-      valueFont: '"Times New Roman", Georgia, serif',
+      valueFont: englishFont,
       valueSize: '26px',
       uppercase: true,
     },
@@ -107,7 +110,7 @@ export default function CardFront({
         }}
         className="relative"
       >
-        {/* Fixed Front Card Background Template */}
+        {/* Fixed Background (Emblem, RPO signature, photo border) */}
         <img
           src="/templates/card-front.png"
           alt="ID Card Front Template"
@@ -115,7 +118,7 @@ export default function CardFront({
           draggable={false}
         />
 
-        {/* Crisp Vector Top & Bottom Blue Bands (#004AAD) to prevent raster pixelation */}
+        {/* Crisp Vector Top & Bottom Blue Bands (#004AAD) */}
         <div
           style={{
             position: 'absolute',
@@ -137,18 +140,84 @@ export default function CardFront({
           }}
         />
 
-        {/* Valid Upto (inside red dotted box, exact center of 807..967 x 176..221) */}
+        {/* Top-Left Hindi Organization Header */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '48px',
+            top: '68px',
+            width: '295px',
+            textAlign: 'right',
+            fontFamily: hindiFont,
+            fontSize: '21px',
+            fontWeight: 500,
+            lineHeight: 1.32,
+            color: '#111827',
+          }}
+          className={guideClass}
+        >
+          <div>भारत सरकार</div>
+          <div>विदेश मंत्रालय</div>
+          <div>क्षेत्रीय पासपोर्ट कार्यालय, राँची</div>
+        </div>
+
+        {/* Top-Right English Organization Header */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '502px',
+            top: '68px',
+            width: '480px',
+            textAlign: 'left',
+            fontFamily: englishFont,
+            fontSize: '22px',
+            fontWeight: 700,
+            lineHeight: 1.28,
+            color: '#111827',
+          }}
+          className={guideClass}
+        >
+          <div>GOVERNMENT OF INDIA</div>
+          <div>MINISTRY OF EXTERNAL AFFAIRS</div>
+          <div>REGIONAL PASSPORT OFFICE, RANCHI</div>
+        </div>
+
+        {/* Validity Label (वैध तिथि / VALID UPTO) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '636px',
+            top: '166px',
+            width: '155px',
+            textAlign: 'left',
+            color: '#111827',
+            lineHeight: 1.25,
+          }}
+          className={guideClass}
+        >
+          <div style={{ fontFamily: hindiFont, fontSize: '20px', fontWeight: 500 }}>
+            वैध तिथि
+          </div>
+          <div style={{ fontFamily: englishFont, fontSize: '21px', fontWeight: 500 }}>
+            VALID UPTO
+          </div>
+        </div>
+
+        {/* CSS Red Dotted Box + Vertically & Horizontally Centered Valid Upto Date */}
         <div
           style={{
             position: 'absolute',
             left: '807px',
-            top: '179px',
+            top: '175px',
             width: '160px',
+            height: '46px',
+            border: '3px dotted #991B1B',
+            boxSizing: 'border-box',
             textAlign: 'center',
-            fontFamily: '"Times New Roman", Georgia, serif',
+            fontFamily: englishFont,
             fontSize: '23px',
             fontWeight: 700,
-            lineHeight: 1.1,
+            lineHeight: '40px',
             color: '#111827',
             letterSpacing: '0.2px',
             whiteSpace: 'nowrap',
@@ -189,7 +258,7 @@ export default function CardFront({
               </div>
               <div
                 style={{
-                  fontFamily: '"Times New Roman", Georgia, serif',
+                  fontFamily: englishFont,
                   fontSize: '26px',
                   fontWeight: 700,
                   color: '#111827',
@@ -216,6 +285,27 @@ export default function CardFront({
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Bottom Issuing Authority Label under RPO Signature */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '340px',
+            top: '571px',
+            width: '344px',
+            textAlign: 'center',
+            fontFamily: hindiFont,
+            fontSize: '20px',
+            fontWeight: 600,
+            lineHeight: 1.25,
+            color: '#111827',
+            whiteSpace: 'nowrap',
+          }}
+          className={guideClass}
+        >
+          क्षेत्रीय पासपोर्ट अधिकारी{' '}
+          <span style={{ fontFamily: englishFont }}>(RPO)</span>
         </div>
 
         {/* Employee Photograph (inside blue rounded border) */}
