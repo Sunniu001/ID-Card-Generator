@@ -223,34 +223,24 @@ export default function CardFront({
           </div>
         </div>
 
-        {/* Valid Upto date — inline SVG for pixel-perfect centering in html2canvas.
-            SVG dominant-baseline="central" is guaranteed to center text, unlike CSS. */}
-        <svg
-          style={{ position: 'absolute', left: '807px', top: '175px', overflow: 'visible' }}
-          width="160"
-          height="46"
-        >
-          <rect
-            x="1.5" y="1.5" width="157" height="43"
-            fill="none"
-            stroke="#991B1B"
-            strokeWidth="3"
-            strokeDasharray="5,4"
-          />
-          <text
-            x="80"
-            y="23"
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontFamily='"Times New Roman", Georgia, serif'
-            fontSize="23"
-            fontWeight="700"
-            fill="#111827"
-            letterSpacing="0.2"
-          >
-            {formatValidUptoDate(employee?.validUpto) || '—'}
-          </text>
-        </svg>
+        {/* Valid Upto date — SVG data-URI inside <img> so html2canvas draws it natively
+            via ctx.drawImage() with pixel-perfect dominant-baseline="central" centering. */}
+        <img
+          src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="46" viewBox="0 0 160 46"><rect x="1.5" y="1.5" width="157" height="43" fill="none" stroke="#991B1B" stroke-width="3" stroke-dasharray="4,4"/><text x="80" y="23" text-anchor="middle" dominant-baseline="central" font-family="Times New Roman, Georgia, serif" font-size="23" font-weight="700" fill="#111827" letter-spacing="0.2">${(formatValidUptoDate(employee?.validUpto) || '—').replace(/[<>&]/g, '')}</text></svg>`
+          )}`}
+          alt="Valid Upto"
+          draggable={false}
+          style={{
+            position: 'absolute',
+            left: '807px',
+            top: '175px',
+            width: '160px',
+            height: '46px',
+            display: 'block',
+            pointerEvents: 'none',
+          }}
+        />
 
         {/* Employee Details Grid (Labels + Colons + Dynamic Values) */}
         <div
