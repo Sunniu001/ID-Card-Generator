@@ -203,7 +203,9 @@ export default function CardFront({
           </div>
         </div>
 
-        {/* Red Dotted Border Box — rendered FIRST so text paints on top */}
+        {/* Red dotted box — single div, border + flexbox centering.
+            CSS box model guarantees border never overlaps its own content area.
+            html2canvas v1.x fully supports flexbox, making this export-safe. */}
         <div
           style={{
             position: 'absolute',
@@ -213,28 +215,24 @@ export default function CardFront({
             height: '46px',
             border: '3px dotted #991B1B',
             boxSizing: 'border-box',
-            pointerEvents: 'none',
-          }}
-        />
-
-        {/* Valid Upto Date — rendered AFTER border so it sits on top of it */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '807px',
-            top: '191px',
-            width: '160px',
-            textAlign: 'center',
-            fontFamily: englishFont,
-            fontSize: '23px',
-            fontWeight: 700,
-            lineHeight: '23px',
-            color: '#111827',
-            letterSpacing: '0.2px',
-            whiteSpace: 'nowrap',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          {formatValidUptoDate(employee?.validUpto) || '—'}
+          <div
+            style={{
+              fontFamily: englishFont,
+              fontSize: '23px',
+              fontWeight: 700,
+              color: '#111827',
+              letterSpacing: '0.2px',
+              whiteSpace: 'nowrap',
+              textAlign: 'center',
+            }}
+          >
+            {formatValidUptoDate(employee?.validUpto) || '—'}
+          </div>
         </div>
 
         {/* Employee Details Grid (Labels + Colons + Dynamic Values) */}
