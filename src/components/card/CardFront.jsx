@@ -110,12 +110,27 @@ export default function CardFront({
         }}
         className="relative"
       >
-        {/* Fixed Background (Emblem, RPO signature, photo border) */}
+        {/* Fixed Background (RPO signature, photo border) */}
         <img
           src="/templates/card-front.png"
           alt="ID Card Front Template"
           className="w-full h-full object-cover block pointer-events-none"
           draggable={false}
+        />
+
+        {/* Satyamev Jayate Emblem — vector SVG overlay (crisp at any scale) */}
+        <img
+          src="/templates/emblem.svg"
+          alt="Emblem of India"
+          draggable={false}
+          style={{
+            position: 'absolute',
+            left: '358px',
+            top: '54px',
+            width: '110px',
+            height: 'auto',
+            pointerEvents: 'none',
+          }}
         />
 
         {/* Crisp Vector Top & Bottom Blue Bands (#004AAD) */}
@@ -203,31 +218,34 @@ export default function CardFront({
           </div>
         </div>
 
-        {/* Red dotted box — explicit paddingTop calculated from box math.
-            height=46, border=3+3=6, content=40, font=23 → paddingTop=(40-23)/2=9px.
-            lineHeight:1 prevents extra line-height space from throwing off centering. */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '807px',
-            top: '175px',
-            width: '160px',
-            height: '46px',
-            border: '3px dotted #991B1B',
-            boxSizing: 'border-box',
-            paddingTop: '9px',
-            textAlign: 'center',
-            fontFamily: englishFont,
-            fontSize: '23px',
-            fontWeight: 700,
-            lineHeight: '1',
-            color: '#111827',
-            letterSpacing: '0.2px',
-            whiteSpace: 'nowrap',
-          }}
+        {/* Valid Upto date — inline SVG for pixel-perfect centering in html2canvas.
+            SVG dominant-baseline="central" is guaranteed to center text, unlike CSS. */}
+        <svg
+          style={{ position: 'absolute', left: '807px', top: '175px', overflow: 'visible' }}
+          width="160"
+          height="46"
         >
-          {formatValidUptoDate(employee?.validUpto) || '—'}
-        </div>
+          <rect
+            x="1.5" y="1.5" width="157" height="43"
+            fill="none"
+            stroke="#991B1B"
+            strokeWidth="3"
+            strokeDasharray="5,4"
+          />
+          <text
+            x="80"
+            y="23"
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontFamily='"Times New Roman", Georgia, serif'
+            fontSize="23"
+            fontWeight="700"
+            fill="#111827"
+            letterSpacing="0.2"
+          >
+            {formatValidUptoDate(employee?.validUpto) || '—'}
+          </text>
+        </svg>
 
         {/* Employee Details Grid (Labels + Colons + Dynamic Values) */}
         <div
