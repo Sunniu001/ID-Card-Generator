@@ -24,7 +24,66 @@ export default function CardFront({ employee, showGuides = false, className = ''
     return () => observer.disconnect();
   }, []);
 
-  const guideClass = showGuides ? 'outline outline-1 outline-dashed outline-red-500/70 bg-red-500/5' : '';
+  const guideClass = showGuides
+    ? 'outline outline-1 outline-dashed outline-red-500/70 bg-red-500/5'
+    : '';
+
+  const rows = [
+    {
+      label: 'नाम',
+      labelFont: '"Noto Sans Devanagari", sans-serif',
+      labelSize: '25px',
+      value: employee?.nameHindi || '',
+      valueFont: '"Noto Sans Devanagari", sans-serif',
+      valueSize: '25px',
+      uppercase: false,
+    },
+    {
+      label: 'Name',
+      labelFont: '"Times New Roman", Georgia, serif',
+      labelSize: '26px',
+      value: employee?.name || '',
+      valueFont: '"Times New Roman", Georgia, serif',
+      valueSize: '25px',
+      uppercase: true,
+    },
+    {
+      label: 'Employee ID',
+      labelFont: '"Times New Roman", Georgia, serif',
+      labelSize: '26px',
+      value: employee?.id || '',
+      valueFont: '"Times New Roman", Georgia, serif',
+      valueSize: '25px',
+      uppercase: true,
+    },
+    {
+      label: 'पद',
+      labelFont: '"Noto Sans Devanagari", sans-serif',
+      labelSize: '25px',
+      value: employee?.padHindi || '',
+      valueFont: '"Noto Sans Devanagari", sans-serif',
+      valueSize: '25px',
+      uppercase: false,
+    },
+    {
+      label: 'Designation',
+      labelFont: '"Times New Roman", Georgia, serif',
+      labelSize: '26px',
+      value: employee?.designation || '',
+      valueFont: '"Times New Roman", Georgia, serif',
+      valueSize: '24px',
+      uppercase: true,
+    },
+    {
+      label: 'Blood Group',
+      labelFont: '"Times New Roman", Georgia, serif',
+      labelSize: '26px',
+      value: employee?.bloodGroup || '',
+      valueFont: '"Times New Roman", Georgia, serif',
+      valueSize: '26px',
+      uppercase: true,
+    },
+  ];
 
   return (
     <div
@@ -41,9 +100,9 @@ export default function CardFront({ employee, showGuides = false, className = ''
         }}
         className="relative"
       >
-        {/* Fixed Front Card Template */}
+        {/* Fixed Front Card Background Template */}
         <img
-          src="/templates/card-front.jpg"
+          src="/templates/card-front.png"
           alt="ID Card Front Template"
           className="w-full h-full object-cover block pointer-events-none"
           draggable={false}
@@ -70,127 +129,64 @@ export default function CardFront({ employee, showGuides = false, className = ''
           {formatValidUptoDate(employee?.validUpto) || '—'}
         </div>
 
-        {/* नाम (Hindi Name) */}
+        {/* Employee Details Grid (Labels + Colons + Dynamic Values) */}
         <div
           style={{
             position: 'absolute',
-            left: '300px',
+            left: '52px',
             top: '238px',
-            width: '440px',
-            fontFamily: '"Noto Sans Devanagari", sans-serif',
-            fontSize: '25px',
-            fontWeight: 700,
-            color: '#111827',
-            lineHeight: 1.35,
-            whiteSpace: 'nowrap',
-            overflow: 'visible',
+            width: '685px',
+            display: 'grid',
+            gridTemplateColumns: '215px 24px 1fr',
+            rowGap: '10px',
+            alignItems: 'baseline',
           }}
           className={guideClass}
         >
-          {employee?.nameHindi || ''}
-        </div>
-
-        {/* Name (English) */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '300px',
-            top: '281px',
-            width: '440px',
-            fontFamily: '"Times New Roman", Georgia, serif',
-            fontSize: '26px',
-            fontWeight: 700,
-            color: '#111827',
-            textTransform: 'uppercase',
-            lineHeight: 1.35,
-            whiteSpace: 'nowrap',
-            overflow: 'visible',
-          }}
-          className={guideClass}
-        >
-          {employee?.name || ''}
-        </div>
-
-        {/* Employee ID */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '300px',
-            top: '323px',
-            width: '440px',
-            fontFamily: '"Times New Roman", Georgia, serif',
-            fontSize: '26px',
-            fontWeight: 700,
-            color: '#111827',
-            textTransform: 'uppercase',
-            lineHeight: 1.35,
-            whiteSpace: 'nowrap',
-            overflow: 'visible',
-          }}
-          className={guideClass}
-        >
-          {employee?.id || ''}
-        </div>
-
-        {/* पद (Hindi Designation) */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '300px',
-            top: '364px',
-            width: '440px',
-            fontFamily: '"Noto Sans Devanagari", sans-serif',
-            fontSize: '25px',
-            fontWeight: 700,
-            color: '#111827',
-            lineHeight: 1.35,
-            whiteSpace: 'nowrap',
-            overflow: 'visible',
-          }}
-          className={guideClass}
-        >
-          {employee?.padHindi || ''}
-        </div>
-
-        {/* Designation (English) */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '300px',
-            top: '406px',
-            width: '440px',
-            fontFamily: '"Times New Roman", Georgia, serif',
-            fontSize: '24px',
-            fontWeight: 700,
-            color: '#111827',
-            textTransform: 'uppercase',
-            lineHeight: 1.35,
-            whiteSpace: 'nowrap',
-            overflow: 'visible',
-          }}
-          className={guideClass}
-        >
-          {employee?.designation || ''}
-        </div>
-
-        {/* Blood Group */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '300px',
-            top: '447px',
-            width: '440px',
-            fontFamily: '"Times New Roman", Georgia, serif',
-            fontSize: '27px',
-            fontWeight: 700,
-            color: '#111827',
-            lineHeight: 1.35,
-            whiteSpace: 'nowrap',
-            overflow: 'visible',
-          }}
-          className={guideClass}
-        >
-          {employee?.bloodGroup || ''}
+          {rows.map((row) => (
+            <div key={row.label} style={{ display: 'contents' }}>
+              <div
+                style={{
+                  fontFamily: row.labelFont,
+                  fontSize: row.labelSize,
+                  fontWeight: 700,
+                  color: '#111827',
+                  lineHeight: 1.3,
+                  whiteSpace: 'nowrap',
+                  overflow: 'visible',
+                }}
+              >
+                {row.label}
+              </div>
+              <div
+                style={{
+                  fontFamily: '"Times New Roman", Georgia, serif',
+                  fontSize: '26px',
+                  fontWeight: 700,
+                  color: '#111827',
+                  lineHeight: 1.3,
+                  textAlign: 'center',
+                }}
+              >
+                :
+              </div>
+              <div
+                style={{
+                  fontFamily: row.valueFont,
+                  fontSize: row.valueSize,
+                  fontWeight: 700,
+                  color: '#111827',
+                  textTransform: row.uppercase ? 'uppercase' : 'none',
+                  lineHeight: 1.3,
+                  whiteSpace: 'nowrap',
+                  overflow: 'visible',
+                  paddingLeft: '4px',
+                }}
+              >
+                {row.value}
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Employee Photograph (inside blue rounded border) */}
@@ -263,4 +259,3 @@ export default function CardFront({ employee, showGuides = false, className = ''
     </div>
   );
 }
-
