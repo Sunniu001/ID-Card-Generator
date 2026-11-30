@@ -41,13 +41,13 @@ const CardRenderer = forwardRef(function CardRenderer(_, ref) {
         ref={frontRef}
         style={{ width: `${TEMPLATE_WIDTH}px`, height: `${TEMPLATE_HEIGHT}px` }}
       >
-        <CardFront employee={employee} className="rounded-none border-0 shadow-none" />
+        <CardFront employee={employee} isExport={true} />
       </div>
       <div
         ref={backRef}
         style={{ width: `${TEMPLATE_WIDTH}px`, height: `${TEMPLATE_HEIGHT}px` }}
       >
-        <CardBack employee={employee} className="rounded-none border-0 shadow-none" />
+        <CardBack employee={employee} isExport={true} />
       </div>
     </div>
   );

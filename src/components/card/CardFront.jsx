@@ -3,7 +3,12 @@ import { User } from 'lucide-react';
 import { TEMPLATE_WIDTH, TEMPLATE_HEIGHT, CARD_ASPECT_RATIO } from '../../utils/constants';
 import { formatValidUptoDate } from '../../utils/formatters';
 
-export default function CardFront({ employee, showGuides = false, className = '' }) {
+export default function CardFront({
+  employee,
+  showGuides = false,
+  isExport = false,
+  className = '',
+}) {
   const containerRef = useRef(null);
   const [scale, setScale] = useState(0.5);
 
@@ -88,8 +93,10 @@ export default function CardFront({ employee, showGuides = false, className = ''
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden rounded-xl shadow-md border border-gray-300 bg-[#EFEEE9] select-none ${className}`}
-      style={{ aspectRatio: `${CARD_ASPECT_RATIO}` }}
+      className={`relative w-full overflow-hidden bg-[#EFEEE9] select-none ${
+        isExport ? '' : 'shadow-md border border-gray-300'
+      } ${className}`}
+      style={{ aspectRatio: `${CARD_ASPECT_RATIO}`, borderRadius: 0 }}
     >
       <div
         style={{
@@ -108,12 +115,34 @@ export default function CardFront({ employee, showGuides = false, className = ''
           draggable={false}
         />
 
-        {/* Valid Upto (inside red dotted box) */}
+        {/* Crisp Vector Top & Bottom Blue Bands (#004AAD) to prevent raster pixelation */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '42px',
+            backgroundColor: '#004AAD',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            width: '100%',
+            height: '40px',
+            backgroundColor: '#004AAD',
+          }}
+        />
+
+        {/* Valid Upto (inside red dotted box, middle aligned) */}
         <div
           style={{
             position: 'absolute',
             left: '808px',
-            top: '182px',
+            top: '175px',
             width: '160px',
             textAlign: 'center',
             fontFamily: '"Times New Roman", Georgia, serif',

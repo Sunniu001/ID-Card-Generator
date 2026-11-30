@@ -2,7 +2,12 @@ import { useRef, useState, useEffect } from 'react';
 import { TEMPLATE_WIDTH, TEMPLATE_HEIGHT, CARD_ASPECT_RATIO } from '../../utils/constants';
 import { formatCardDate } from '../../utils/formatters';
 
-export default function CardBack({ employee, showGuides = false, className = '' }) {
+export default function CardBack({
+  employee,
+  showGuides = false,
+  isExport = false,
+  className = '',
+}) {
   const containerRef = useRef(null);
   const [scale, setScale] = useState(0.5);
 
@@ -33,8 +38,10 @@ export default function CardBack({ employee, showGuides = false, className = '' 
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden rounded-xl shadow-md border border-gray-300 bg-[#F1F1EB] select-none ${className}`}
-      style={{ aspectRatio: `${CARD_ASPECT_RATIO}` }}
+      className={`relative w-full overflow-hidden bg-[#F1F1EB] select-none ${
+        isExport ? '' : 'shadow-md border border-gray-300'
+      } ${className}`}
+      style={{ aspectRatio: `${CARD_ASPECT_RATIO}`, borderRadius: 0 }}
     >
       <div
         style={{
