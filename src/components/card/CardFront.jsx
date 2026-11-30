@@ -203,9 +203,9 @@ export default function CardFront({
           </div>
         </div>
 
-        {/* Red dotted box — single div, border + flexbox centering.
-            CSS box model guarantees border never overlaps its own content area.
-            html2canvas v1.x fully supports flexbox, making this export-safe. */}
+        {/* Red dotted box — explicit paddingTop calculated from box math.
+            height=46, border=3+3=6, content=40, font=23 → paddingTop=(40-23)/2=9px.
+            lineHeight:1 prevents extra line-height space from throwing off centering. */}
         <div
           style={{
             position: 'absolute',
@@ -215,24 +215,18 @@ export default function CardFront({
             height: '46px',
             border: '3px dotted #991B1B',
             boxSizing: 'border-box',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            paddingTop: '9px',
+            textAlign: 'center',
+            fontFamily: englishFont,
+            fontSize: '23px',
+            fontWeight: 700,
+            lineHeight: '1',
+            color: '#111827',
+            letterSpacing: '0.2px',
+            whiteSpace: 'nowrap',
           }}
         >
-          <div
-            style={{
-              fontFamily: englishFont,
-              fontSize: '23px',
-              fontWeight: 700,
-              color: '#111827',
-              letterSpacing: '0.2px',
-              whiteSpace: 'nowrap',
-              textAlign: 'center',
-            }}
-          >
-            {formatValidUptoDate(employee?.validUpto) || '—'}
-          </div>
+          {formatValidUptoDate(employee?.validUpto) || '—'}
         </div>
 
         {/* Employee Details Grid (Labels + Colons + Dynamic Values) */}
