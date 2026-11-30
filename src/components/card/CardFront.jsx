@@ -110,48 +110,53 @@ export default function CardFront({
         }}
         className="relative"
       >
-        {/* Fixed Background (RPO signature, photo border) */}
-        <img
-          src="/templates/card-front.png"
-          alt="ID Card Front Template"
-          className="w-full h-full object-cover block pointer-events-none"
-          draggable={false}
+        {/* ── Pure CSS background: cream fill + blue top & bottom bars ── */}
+        {/* Top Blue Band */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 0, left: 0,
+            width: '100%', height: '42px',
+            backgroundColor: '#004AAD',
+          }}
+        />
+        {/* Bottom Blue Band */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0, left: 0,
+            width: '100%', height: '40px',
+            backgroundColor: '#004AAD',
+          }}
         />
 
-        {/* Satyamev Jayate Emblem — vector SVG overlay (crisp at any scale) */}
+        {/* Emblem of India — vector SVG, crisp at any scale */}
         <img
           src="/templates/emblem.svg"
           alt="Emblem of India"
           draggable={false}
           style={{
             position: 'absolute',
-            left: '358px',
-            top: '54px',
-            width: '110px',
+            left: '394px',
+            top: '62px',
+            width: '58px',
             height: 'auto',
             pointerEvents: 'none',
           }}
         />
 
-        {/* Crisp Vector Top & Bottom Blue Bands (#004AAD) */}
-        <div
+        {/* RPO Authority Signature (Manita K.) */}
+        <img
+          src="/templates/rpo-signature.png"
+          alt="RPO Signature"
+          draggable={false}
           style={{
             position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '42px',
-            backgroundColor: '#004AAD',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            width: '100%',
-            height: '40px',
-            backgroundColor: '#004AAD',
+            left: '360px',
+            top: '488px',
+            width: '300px',
+            height: 'auto',
+            pointerEvents: 'none',
           }}
         />
 
@@ -328,15 +333,17 @@ export default function CardFront({
           <span style={{ fontFamily: englishFont }}>(RPO)</span>
         </div>
 
-        {/* Employee Photograph (inside blue rounded border) */}
+        {/* Employee Photograph (inside crisp vector blue rounded border) */}
         <div
           style={{
             position: 'absolute',
-            left: '762px',
-            top: '260px',
-            width: '200px',
-            height: '245px',
-            borderRadius: '14px',
+            left: '759px',
+            top: '257px',
+            width: '206px',
+            height: '251px',
+            borderRadius: '16px',
+            border: '3px solid #004AAD',
+            boxSizing: 'border-box',
             overflow: 'hidden',
             backgroundColor: '#F3F4F6',
             display: 'flex',
