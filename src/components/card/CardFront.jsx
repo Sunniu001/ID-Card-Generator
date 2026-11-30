@@ -203,7 +203,27 @@ export default function CardFront({
           </div>
         </div>
 
-        {/* CSS Red Dotted Box + Vertically & Horizontally Centered Valid Upto Date */}
+        {/* Valid Upto Date — absolutely positioned at same top as "VALID UPTO" text */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '807px',
+            top: '191px',
+            width: '160px',
+            textAlign: 'center',
+            fontFamily: englishFont,
+            fontSize: '23px',
+            fontWeight: 700,
+            lineHeight: '23px',
+            color: '#111827',
+            letterSpacing: '0.2px',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {formatValidUptoDate(employee?.validUpto) || '—'}
+        </div>
+
+        {/* Red Dotted Border Box — drawn over the date text, pointer-events: none */}
         <div
           style={{
             position: 'absolute',
@@ -213,26 +233,9 @@ export default function CardFront({
             height: '46px',
             border: '3px dotted #991B1B',
             boxSizing: 'border-box',
+            pointerEvents: 'none',
           }}
-          className={guideClass}
-        >
-          <div
-            style={{
-              width: '100%',
-              paddingTop: '8px',
-              textAlign: 'center',
-              fontFamily: englishFont,
-              fontSize: '23px',
-              fontWeight: 700,
-              lineHeight: '23px',
-              color: '#111827',
-              letterSpacing: '0.2px',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {formatValidUptoDate(employee?.validUpto) || '—'}
-          </div>
-        </div>
+        />
 
         {/* Employee Details Grid (Labels + Colons + Dynamic Values) */}
         <div
