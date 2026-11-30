@@ -137,12 +137,12 @@ export default function CardFront({
           }}
         />
 
-        {/* Valid Upto (inside red dotted box, middle aligned) */}
+        {/* Valid Upto (inside red dotted box, exact center of 807..967 x 176..221) */}
         <div
           style={{
             position: 'absolute',
-            left: '808px',
-            top: '175px',
+            left: '807px',
+            top: '179px',
             width: '160px',
             textAlign: 'center',
             fontFamily: '"Times New Roman", Georgia, serif',
