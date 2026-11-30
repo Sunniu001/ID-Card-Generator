@@ -203,7 +203,21 @@ export default function CardFront({
           </div>
         </div>
 
-        {/* Valid Upto Date — absolutely positioned at same top as "VALID UPTO" text */}
+        {/* Red Dotted Border Box — rendered FIRST so text paints on top */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '807px',
+            top: '175px',
+            width: '160px',
+            height: '46px',
+            border: '3px dotted #991B1B',
+            boxSizing: 'border-box',
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Valid Upto Date — rendered AFTER border so it sits on top of it */}
         <div
           style={{
             position: 'absolute',
@@ -222,20 +236,6 @@ export default function CardFront({
         >
           {formatValidUptoDate(employee?.validUpto) || '—'}
         </div>
-
-        {/* Red Dotted Border Box — drawn over the date text, pointer-events: none */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '807px',
-            top: '175px',
-            width: '160px',
-            height: '46px',
-            border: '3px dotted #991B1B',
-            boxSizing: 'border-box',
-            pointerEvents: 'none',
-          }}
-        />
 
         {/* Employee Details Grid (Labels + Colons + Dynamic Values) */}
         <div
